@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Bulk Add Queue Items",
+      "activityId": "BulkAddQueueItems_1",
+      "resource": "queue",
+      "key": "TestFolder.TDataQueue",
+      "id": "queueTestFolder.TDataQueueTestFolderFalseTDataQueueFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "TestFolder",
+          "isExpression": false,
+          "displayName": "Folder Path"
+        },
+        "name": {
+          "defaultValue": "TDataQueue",
+          "isExpression": false,
+          "displayName": "Queue name"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="oXKCoeV5zEu76m7-8PhF1g" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="87, 110, 219, 24" Guid="86b51a4c-24eb-4f8c-8ad7-0531f54a825a" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAANsAAAAYCAYAAABz/4haAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACWSURBVHhe7dyxDYRAEATBzZ0MyI8MAGECBvsC8/0bq0pq6bT+uFfHcbSk8dX/QdKY6rqu3ve913WVNLB6h3bfdz/PI2lg9S7ufQBjGRuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuE1LZtvSzLNzhJ46rzPHue556mSdLA/K4lhfoB9TDnz0A8nsEAAAAASUVORK5CYII=" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Image" TargetType="ImageBased" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" CvTextArea="12, 116, 66, 12" CvTextArgument="Phone mobile" CvType="Text" DesignTimeRectangle="12, 116, 66, 12" ElementType="Text" Guid="7fa428aa-2f6c-45b6-81ef-0740e9ebd746" SearchSteps="CV" TargetType="ComputerVisionBased" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="93ae821c06356cd8a5970eaddfd3e6c2.png" xmlns="">0279jy4w22EqP-svSLekV8A</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

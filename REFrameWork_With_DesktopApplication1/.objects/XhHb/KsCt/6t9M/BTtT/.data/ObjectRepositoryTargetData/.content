@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="mof7j05X60W64V5MMMvhkA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" CvElementArea="76, 170, 84, 26" CvTextArea="104, 177, 27, 12" CvTextArgument="Save" CvType="Button" DesignTimeRectangle="75, 170, 85, 27" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='2' title='&amp;amp;Save' /&gt;" Guid="6e543e4d-b167-4180-9dac-5ac925f6a2eb" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="f157f87ac9dc25759ed5325f8fd7384b.png" xmlns="">0smlECm9s30O5RO3Y7aqAiA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

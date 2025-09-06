@@ -1,0 +1,127 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Initialize_Applications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>396,292</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Initialization_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Management.Automation</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Management.Automation</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="956,613" sap2010:WorkflowViewState.IdRef="Sequence_9">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log message (Initialize applications)" sap:VirtualizedContainerService.HintSize="484,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Trace" Message="[&quot;Opening applications...&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="School Management System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,384" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="5d3addbe-58fa-488e-85dd-a815102aca42" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,92" sap2010:WorkflowViewState.IdRef="Sequence_10">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1382, 736" ContentHash="xb50ed74VE2V8z7I45Q6AQ" FilePath="[in_Config(&quot;App&quot;).ToString]" IconBase64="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" InformativeScreenshot="c61c1445ffeb4661ae31e07eea58375d.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/6t9M5O8sF0W2mLM4ggMj_A" Selector="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='School Management System' /&gt;" Version="V2" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

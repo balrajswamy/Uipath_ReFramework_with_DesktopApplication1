@@ -1,0 +1,272 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,454.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="80">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="956,2651" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="518,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="518,89" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
+    <Sequence DisplayName="BusinessLogic" sap:VirtualizedContainerService.HintSize="518,2287" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="School Management System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,2204" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="a2d2d84c-cbaa-4017-befa-cfac552d7552" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,1912" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Add Teacher'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a2d2d84c-cbaa-4017-befa-cfac552d7552" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable CVScreenId="3f429f70-bd60-4578-a657-d5fa0d77470b" ContentHash="3bXKG5QOhUyujopi4JcaFw" CvTextArea="659, 107, 65, 12" CvTextArgument="Add Teacher" CvType="Text" DesignTimeRectangle="659, 107, 65, 12" ElementType="Text" Guid="7d72998d-5ad9-47a3-bcf2-1919e59ea18b" InformativeScreenshot="eceb3f83fffad998aa006ba0ec56264d.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/XKAP7gmpkUeuJSefLHhyvA" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='School Management System' /&gt;" SearchSteps="CV" TargetType="ComputerVisionBased" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+                <uix:NClick.VerifyOptions>
+                  <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionOptions.Retry>
+                    <uix:VerifyExecutionOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions>
+                </uix:NClick.VerifyOptions>
+              </uix:NClick>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'First Name'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,288" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="a2d2d84c-cbaa-4017-befa-cfac552d7552" Text="[in_TransactionItem.SpecificContent(&quot;Fname&quot;).ToString]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" ContentHash="CWfvEyyzgUyGEByyLejIqg" CvElementArea="87, 34, 222, 21" CvType="InputBox" DesignTimeRectangle="87, 34, 221, 21" FullSelectorArgument="&lt;wnd ctrlid='5' /&gt;" Guid="19082bc1-729a-4c55-b50c-e10c2f484562" InformativeScreenshot="61d4cfa9429abd6c3401d12375c19c90.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/NDxlfDCzfUidiZqIcpszdQ" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" CvTextArea="12, 38, 52, 12" CvTextArgument="First Name" CvType="Text" DesignTimeRectangle="12, 38, 52, 12" ElementType="Text" Guid="cd44bb84-5b6b-4d8d-9aba-ccf39c985f65" SearchSteps="CV" TargetType="ComputerVisionBased" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Surname" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,288" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="a2d2d84c-cbaa-4017-befa-cfac552d7552" Text="[in_TransactionItem.SpecificContent(&quot;Sname&quot;).ToString]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable CVScreenId="bfa3703e-3f32-48c7-b76f-1ce7b39f57e8" ContentHash="8clAgbPVGE6OZUgF6HfSjw" CvElementArea="86, 59, 222, 22" CvType="InputBox" DesignTimeRectangle="86, 59, 222, 22" FullSelectorArgument="&lt;wnd ctrlid='4' /&gt;" Guid="3791c3ba-fc96-4e63-8a8e-158f49084732" InformativeScreenshot="2140a1352cc0837e12bfa182d35e439a.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/R5RkhCzyek6035y_Li3MwA" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="bfa3703e-3f32-48c7-b76f-1ce7b39f57e8" CvTextArea="12, 64, 44, 12" CvTextArgument="Surname" CvType="Text" DesignTimeRectangle="12, 64, 44, 12" ElementType="Text" Guid="1ba8076a-af1a-4661-b0d2-c45dd9f5debb" SearchSteps="CV" TargetType="ComputerVisionBased" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type HomePhone" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,288" sap2010:WorkflowViewState.IdRef="NTypeInto_3" ScopeIdentifier="a2d2d84c-cbaa-4017-befa-cfac552d7552" Text="[in_TransactionItem.SpecificContent(&quot;Phone&quot;).ToString]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable CVScreenId="ff548c34-80d4-49ea-b14f-e6ce99a9d13d" ContentHash="jkrgHTVGoUKAJDTJke1LiQ" CvElementArea="86, 85, 223, 23" CvType="InputBox" DesignTimeRectangle="87, 86, 221, 21" FullSelectorArgument="&lt;wnd ctrlid='1' /&gt;" Guid="2daa5c93-6d78-4fdb-91c0-0870970619af" InformativeScreenshot="13dcc3176c546337db002524f50548a4.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/5evUww_j8kOMVB2RwcnuRQ" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                        <uix:Target CVScreenId="ff548c34-80d4-49ea-b14f-e6ce99a9d13d" CvTextArea="13, 90, 61, 12" CvTextArgument="Phone home" CvType="Text" DesignTimeRectangle="13, 90, 61, 12" ElementType="Text" Guid="a87a9328-a409-4ccb-98ed-a2845841cd8c" SearchSteps="CV" TargetType="ComputerVisionBased" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Phone mobile'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,251" sap2010:WorkflowViewState.IdRef="NTypeInto_4" ScopeIdentifier="a2d2d84c-cbaa-4017-befa-cfac552d7552" Text="[in_TransactionItem.SpecificContent(&quot;Mobile&quot;).ToString]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable ContentHash="oXKCoeV5zEu76m7-8PhF1g" DesignTimeRectangle="87, 110, 219, 24" Guid="86b51a4c-24eb-4f8c-8ad7-0531f54a825a" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAANsAAAAYCAYAAABz/4haAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACWSURBVHhe7dyxDYRAEATBzZ0MyI8MAGECBvsC8/0bq0pq6bT+uFfHcbSk8dX/QdKY6rqu3ve913WVNLB6h3bfdz/PI2lg9S7ufQBjGRuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuEGBuE1LZtvSzLNzhJ46rzPHue556mSdLA/K4lhfoB9TDnz0A8nsEAAAAASUVORK5CYII=" InformativeScreenshot="93ae821c06356cd8a5970eaddfd3e6c2.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/ajpXY8XnPkC7c-D5-vtvOQ" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Image" TargetType="ImageBased" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" CvTextArea="12, 116, 66, 12" CvTextArgument="Phone mobile" CvType="Text" DesignTimeRectangle="12, 116, 66, 12" ElementType="Text" Guid="7fa428aa-2f6c-45b6-81ef-0740e9ebd746" SearchSteps="CV" TargetType="ComputerVisionBased" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Email'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,288" sap2010:WorkflowViewState.IdRef="NTypeInto_5" ScopeIdentifier="a2d2d84c-cbaa-4017-befa-cfac552d7552" Text="[in_TransactionItem.SpecificContent(&quot;Mail&quot;).ToString]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" ContentHash="h0IxSlDSaEq_WP13oPNyrg" CvElementArea="86, 137, 222, 23" CvType="InputBox" DesignTimeRectangle="87, 138, 221, 21" FullSelectorArgument="&lt;wnd ctrlid='3' /&gt;" Guid="9ca0f13d-7b55-415c-81db-85c9151e671e" InformativeScreenshot="8badb7f54c8122c5fc168910b5ab6cf6.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/jBrSbnbB40GzltDW1-iEmg" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" CvTextArea="12, 142, 27, 12" CvTextArgument="Email" CvType="Text" DesignTimeRectangle="12, 142, 27, 12" ElementType="Text" Guid="e934965a-187f-438c-87f7-c04def898573" SearchSteps="CV" TargetType="ComputerVisionBased" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '&amp;Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,220" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a2d2d84c-cbaa-4017-befa-cfac552d7552" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable CVScreenId="02e89a9a-bae5-429d-b2b3-cb07bcd8b784" ContentHash="mof7j05X60W64V5MMMvhkA" CvElementArea="76, 170, 84, 26" CvTextArea="104, 177, 27, 12" CvTextArgument="Save" CvType="Button" DesignTimeRectangle="75, 170, 85, 27" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='2' title='&amp;amp;Save' /&gt;" Guid="6e543e4d-b167-4180-9dac-5ac925f6a2eb" InformativeScreenshot="f157f87ac9dc25759ed5325f8fd7384b.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/BTtTTojkfU2F8--_pdKbqg" ScopeSelectorArgument="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='New Teacher' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+                <uix:NClick.VerifyOptions>
+                  <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionOptions.Retry>
+                    <uix:VerifyExecutionOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions>
+                </uix:NClick.VerifyOptions>
+              </uix:NClick>
+            </Sequence>
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+          <uix:TargetApp Area="-8, -8, 1382, 736" ContentHash="xb50ed74VE2V8z7I45Q6AQ" FilePath="[in_Config(&quot;App&quot;).ToString]" IconBase64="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" InformativeScreenshot="c61c1445ffeb4661ae31e07eea58375d.png" Reference="q12VG7oOQ0-N-ZRdtnpsjA/6t9M5O8sF0W2mLM4ggMj_A" Selector="&lt;wnd app='smans.exe' cls='ThunderRT6FormDC' title='School Management System' /&gt;" Version="V2" />
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+    </Sequence>
+  </Sequence>
+</Activity>
